@@ -1,0 +1,62 @@
+[
+  {
+    "business_name": "ELITE FITNESS CLUB",
+    "category": "Gyms",
+    "google_category": "Fitness center",
+    "rating": 4.9,
+    "address": "PRADEEPA ARCADE MEDICAL COLLEGE, 2nd Gate Rd, opp. Medical College Road, Gandhipuram, Thanjavur, Tamil Nadu 613004",
+    "phone": "097871 34727",
+    "website": "https://elitefitnessclub.co.in/",
+    "latitude": 10.7613778,
+    "longitude": 79.1046177,
+    "maps_url": "https://www.google.com/maps/place/ELITE+FITNESS+CLUB/data=!4m7!3m6!1s0x3baabf511f9b1a51:0xf38d3a2f4460932d!8m2!3d10.7613778!4d79.1046177!16s%2Fg%2F11x_4jfsy0!19sChIJURqbH1G_qjsRLZNgRC86jfM?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+  },
+  {
+    "business_name": "Fitzone gym",
+    "category": "Gyms",
+    "google_category": "Gym",
+    "rating": 4.9,
+    "address": "17, Ganapathy nagar, Opposite to Sathya stadium, MC road, Thanjavur, Tamil Nadu 613007",
+    "phone": "095008 84448",
+    "website": null,
+    "latitude": 10.7765748,
+    "longitude": 79.1277952,
+    "maps_url": "https://www.google.com/maps/place/Fitzone+gym/data=!4m7!3m6!1s0x3baab8bcb7702799:0xee57747a80563c74!8m2!3d10.7765748!4d79.1277952!16s%2Fg%2F11c1v0qklq!19sChIJmSdwt7y4qjsRdDxWgHp0V-4?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+  },
+  {
+    "business_name": "IRON PARADISE",
+    "category": "Gyms",
+    "google_category": "Gym",
+    "rating": 4.9,
+    "address": "72, Giri Rd, near Alugar ghee shop, Balaganapathy Nagar, Thanjavur, Tamil Nadu 613009",
+    "phone": "070105 43438",
+    "website": null,
+    "latitude": 10.7851608,
+    "longitude": 79.1261523,
+    "maps_url": "https://www.google.com/maps/place/IRON+PARADISE/data=!4m7!3m6!1s0x3baab9b563e007b1:0xb537716e75c8fc62!8m2!3d10.7851608!4d79.1261523!16s%2Fg%2F11lcjjg9wt!19sChIJsQfgY7W5qjsRYvzIdW5xN7U?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+  },
+  {
+    "business_name": "BEAST Fitness Center",
+    "category": "Gyms",
+    "google_category": "Gym",
+    "rating": 4.7,
+    "address": "Q474+29R, Opp. to Medical College 1st Gate, Medical College Rd, Thanjavur, Tamil Nadu 613004",
+    "phone": "098431 60010",
+    "website": null,
+    "latitude": 10.7628311,
+    "longitude": 79.1060239,
+    "maps_url": "https://www.google.com/maps/place/BEAST+Fitness+Center/data=!4m7!3m6!1s0x3baabf35b1885aed:0xede313c56f07e85c!8m2!3d10.7628311!4d79.1060239!16s%2Fg%2F11f15jlypb!19sChIJ7VqIsTW_qjsRXOgHb8UT4-0?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+  },
+  {
+    "business_name": "Monster GYM",
+    "category": "Gyms",
+    "google_category": "Fitness center",
+    "rating": 4.9,
+    "address": "1st Floor, INDIAN BANK Upstairs, S Main St, Rajakrisnapuram, Thanjavur, Tamil Nadu 613009",
+    "phone": "083000 91116",
+    "website": null,
+    "latitude": 10.7879525,
+    "longitude": 79.1338657,
+    "maps_url": "https://www.google.com/maps/place/Monster+GYM/data=!4m7!3m6!1s0x3baac7611e8d14df:0xceece78eeae8a884!8m2!3d10.7879525!4d79.1338657!16s%2Fg%2F11jx2nfrmn!19sChIJ3xSNHmHHqjsRhKjo6o7n7M4?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+  }
+]

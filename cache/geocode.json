@@ -1,0 +1,17 @@
+{
+  "thanjavur, tamil nadu": {
+    "lat": 10.7860267,
+    "lng": 79.1381497,
+    "display_name": "Thanjavur, Tamil Nadu, 613001, India"
+  },
+  "kumbakonam": {
+    "lat": 10.9604108,
+    "lng": 79.3820861,
+    "display_name": "Kumbakonam, Thanjavur, Tamil Nadu, 612001, India"
+  },
+  "thanjavur": {
+    "lat": 10.7860267,
+    "lng": 79.1381497,
+    "display_name": "Thanjavur, Tamil Nadu, 613001, India"
+  }
+}

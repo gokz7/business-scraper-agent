@@ -3,3 +3,7 @@ venv/
 __pycache__/
 *.pyc
 *.xlsx
+cache/test_output.json
+cache/jewellery_raw.json
+cache/geocode_cache.json
+cache/thanjavur_tamil_nadu_india_gyms_raw.json

@@ -2,13 +2,15 @@
 
 An AI agent that finds local businesses in a town across many categories (gyms, jewellery shops, restaurants, hospitals and more), cleans and validates the data, and exports it to **CSV, JSON and Excel**. It comes with a CLI and a Streamlit web UI.
 
-> Demo town: **Thanjavur, Tamil Nadu**. The tool is not hardcoded to it. Any town works (also tested on **Kumbakonam**).
+**Live demo:** https://business-scraper-agent-npu5xqqglaq396hqhuh9ip.streamlit.app/
+
+> The hosted demo serves **cached data** (Thanjavur, all 18 categories, plus two Kumbakonam categories). Live scraping needs a local browser, so it runs on your own machine (see [Setup](#setup)).
+
+> Demo town: **Thanjavur, Tamil Nadu**. The tool is not hardcoded to it. Any town works when run locally (also tested on **Kumbakonam**).
 
 ![alt text](<docs/Screenshot 2026-12-01 123636.jpg>)
 ![alt text](<docs/Screenshot 2026-12-01 123731.jpg>)
 ![alt text](<docs/Screenshot 2026-12-01 123810.jpg>)
-<!-- Save a screenshot of the Streamlit app as docs/ui.png -->
-
 ---
 
 ## Features
@@ -101,6 +103,19 @@ business_scraper_agent/
 
 ---
 
+## Hosted demo vs local run
+
+| | Hosted demo (Streamlit Cloud) | Local run |
+|---|---|---|
+| Data | Cached scrapes committed in `cache/` | Cached or live |
+| Towns | Thanjavur (18 categories), Kumbakonam (Gyms, Jewellery shops) | Any town |
+| Live scraping | Not available (no browser on the host, and Google tends to block cloud IPs) | Yes, about 1 minute per category |
+| Natural-language parsing | Works if a Groq key is set in the app's Secrets; otherwise the keyword fallback is used | Works with `GROQ_API_KEY` in `.env` |
+
+On the hosted app, keep **Use cached scrapes** ticked. A town or category that is not cached shows a "scrape failed" warning instead of results.
+
+---
+
 ## Setup
 
 ```bash
@@ -127,6 +142,15 @@ GROQ_MODEL=openai/gpt-oss-20b
 ```
 
 Get a free key at [console.groq.com](https://console.groq.com). Never commit `.env`. It is listed in `.gitignore`.
+
+**Deploying to Streamlit Cloud:** there is no `.env` there. Add the same two values under **App settings → Secrets**:
+
+```toml
+GROQ_API_KEY = "your_key_here"
+GROQ_MODEL = "openai/gpt-oss-20b"
+```
+
+Choose Python 3.12 in Advanced settings and keep the `cache/` folder committed, because the hosted app reads it.
 
 ---
 
@@ -203,6 +227,7 @@ python scraper.py --category "Gyms" --location "Thanjavur, Tamil Nadu" --max-res
 - **Search by town name.** Input is a town or city name, which is geocoded. There is no live GPS button. Browser geolocation was left out to avoid a fragile dependency.
 - **Some listings are near-duplicates.** Chains can have several branches (different place IDs) with the same phone number. Both are kept.
 - **Live scraping is slow.** About 1 minute per category, so a full 18-category live run takes close to 20 minutes.
+- **The hosted demo cannot scrape.** Streamlit Cloud has no Chromium, and Google tends to block cloud IP ranges. The hosted app serves cached data only, so run the project locally for new towns.
 - **Nominatim usage limits.** Geocoding uses the free OpenStreetMap service, so keep requests light. The result is cached.
 
 ---

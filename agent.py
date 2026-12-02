@@ -16,6 +16,7 @@ from langchain_groq import ChatGroq
 from langgraph.graph import END, StateGraph
 from pydantic import BaseModel, Field
 
+import api_source
 from cleaner import clean_and_filter, clean_business_name, geocode_location
 
 load_dotenv()
@@ -49,6 +50,7 @@ QUICK_DEFAULTS = [
     "Pharmacies",
 ]
 SCRAPE_LIMIT = 15
+API_MAX_CATEGORIES = 6
 KEEP_PER_CATEGORY = 10
 RADIUS_KM = 8
 CACHE_DIR = "cache"
@@ -282,13 +284,37 @@ def scrape_businesses(state: AgentState, config: RunnableConfig) -> AgentState:
     cache_dir = BASE_DIR / CACHE_DIR
     cache_dir.mkdir(parents=True, exist_ok=True)
 
-    town = state["town"]
-    categories = state["categories"]
-    town_slug = _slugify(town)
+    backend = (os.getenv("SCRAPE_BACKEND") or "playwright").strip().lower()
+    if backend not in {"playwright", "api"}:
+        backend = "playwright"
+    _log(f"[INFO] Backend: {backend}")
 
+    town = state["town"]
+    categories = list(state["categories"])
+    if backend == "api" and len(categories) > API_MAX_CATEGORIES:
+        categories = categories[:API_MAX_CATEGORIES]
+        errors = list(state.get("errors", []))
+        errors.append(
+            f"API backend limited to first {API_MAX_CATEGORIES} categories."
+        )
+    else:
+        errors = list(state.get("errors", []))
+
+    town_slug = _slugify(town)
     raw_by_category: dict[str, list[dict[str, Any]]] = {}
-    errors = list(state.get("errors", []))
     scraped_live = False
+
+    api_coords: tuple[float | None, float | None] | None = None
+    if backend == "api":
+        try:
+            lat, lng = geocode_location(town)
+            if lat is None or lng is None:
+                raise RuntimeError(f"Could not geocode '{town}'")
+            api_coords = (float(lat), float(lng))
+        except Exception as exc:
+            api_coords = (None, None)
+            errors.append(f"Geocoding failed for '{town}': {exc}")
+            _log(f"[WARN] Geocoding failed for '{town}': {exc}")
 
     for category in categories:
         cat_slug = _slugify(category)
@@ -305,14 +331,35 @@ def scrape_businesses(state: AgentState, config: RunnableConfig) -> AgentState:
                     f"Failed reading cache for '{category}' ({exc}); re-scraping."
                 )
 
-        if scraped_live:
+        if backend == "playwright" and scraped_live:
             pause = random.uniform(3.0, 6.0)
             _log(f"[INFO] Pausing {pause:.1f}s before next category...")
             time.sleep(pause)
 
         _log(f"[INFO] Scraping '{category}' in {town}...")
         try:
-            records = _scrape_single_category(category, town, cache_file)
+            if backend == "api":
+                assert api_coords is not None
+                lat, lng = api_coords
+                if lat is None or lng is None:
+                    raise RuntimeError(f"Missing coordinates for '{town}'")
+                records = api_source.search_category(
+                    category=category,
+                    town=town,
+                    center_lat=lat,
+                    center_lng=lng,
+                    limit=SCRAPE_LIMIT,
+                )
+                if records:
+                    cache_file.write_text(
+                        json.dumps(records, indent=2, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+                else:
+                    cache_file.unlink(missing_ok=True)
+            else:
+                records = _scrape_single_category(category, town, cache_file)
+
             raw_by_category[category] = records
             scraped_live = True
             _log(f"[INFO] '{category}': scraped {len(records)} records")

@@ -18,5 +18,10 @@
     "lat": 13.0800915,
     "lng": 80.2807978,
     "display_name": "Chennai, Chennai Metropolitan Area, Chennai District, Tamil Nadu, India"
+  },
+  "coimbatore, tamil nadu": {
+    "lat": 11.0018115,
+    "lng": 76.9628425,
+    "display_name": "Coimbatore, Coimbatore North, Coimbatore, Tamil Nadu, 641001, India"
   }
 }
